@@ -69,6 +69,12 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
  .lp-ft{font-size:9pt;color:#555;text-align:right;margin-top:2mm}
 }
 
+/* 단계 쉬움·보통·도전(2026-11-26) */
+.lf-lvs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:100%;max-width:760px;margin:0 auto 6px}
+.lf-lv{flex:0 1 110px;border:2px solid var(--line);border-radius:999px;background:var(--paper);padding:6px 10px;font-family:var(--display);font-size:17px;color:var(--ink);cursor:pointer}
+.lf-lv[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lf-lvd{flex-basis:100%;text-align:center;color:var(--soft);font-size:14px}
+
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
  .tl-ico{width:44px;height:44px;border-radius:13px;font-size:24px}
@@ -2087,7 +2093,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><button type="button" class="tl-btn" id="tlFull">⛶ 크게 보기</button></div>
 <div class="tl-host" id="tlHost"></div>
 </section>
-<details class="tl-how" open><summary>쓰는 법</summary><ul><li>인분 수가 몇 배가 되었는지 먼저 구하고, 재료에 같은 수를 곱(또는 나눗셈)해요.</li><li>풀이에 비례식도 함께 보여 줘요.</li><li>10문제, 처음에 맞히면 점수. 한 번 틀리면 실마리가 나오고, 두 번 틀리면 풀이를 보여 줘요. 문제는 할 때마다 새로 나와요.</li></ul></details>
+<details class="tl-how" open><summary>쓰는 법</summary><ul><li>위의 <b>쉬움 · 보통 · 도전</b> 단추로 단계를 골라요. 단계를 바꾸면 1번부터 다시 해요(고른 단계는 이 기기에 기억돼요).</li><li>인분 수가 몇 배가 되었는지 먼저 구하고, 재료에 같은 수를 곱(또는 나눗셈)해요.</li><li>풀이에 비례식도 함께 보여 줘요.</li><li>10문제, 처음에 맞히면 점수. 한 번 틀리면 실마리가 나오고, 두 번 틀리면 풀이를 보여 줘요. 문제는 할 때마다 새로 나와요.</li></ul></details>
 <section class="tl-ideas"><h2>💡 수업에서 이렇게 써 보세요</h2><ul><li>실과 요리 실습 전에 우리 모둠 인원수에 맞게 재료 계산하기.</li></ul></section>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>생활 속에서 수학을 쓰는 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2099,14 +2105,21 @@ var LF = (function () {
   function pick(a) { return a[rnd(0, a.length - 1)] }
   function won(n) { return n.toLocaleString('ko-KR') + '원' }
   function money(v) { var coin = v < 1000; return '<span class="lf-m ' + (coin ? 'lf-coin lf-c' + v : 'lf-bill lf-b' + v) + '">' + (v >= 10000 ? '1만' : v >= 1000 ? v / 1000 + '천' : v) + '<small>원</small></span>' }
-  /* run(host, api, name, make): make()는 {html, ok(값들)→[맞음, 설명], inputs:[{label, unit}] } */
-  function run(host, api, name, make, N) {
-    N = N || 10; var k = 0, score = 0;
-    host.innerHTML = '<div class="lf-head"><span class="lf-k"></span><span class="lf-s"></span></div><div class="lf-card"></div>';
+  /* run(host, api, name, make, N, lvDe): make(단계 0·1·2)는 {html, ok(값들)→[맞음, 설명], inputs:[{label, unit}] }
+     단계 쉬움·보통·도전(2026-11-26): lvDe에 단계 설명 셋, 위 단추로 고르고 바꾸면 1번부터 다시. 고른 단계는 이 기기에 기억 */
+  var LVN = ['쉬움', '보통', '도전'], LK = 'hj-life-lv';
+  function lvGet(id) { try { var v = JSON.parse(localStorage.getItem(LK) || '{}')[id]; return v >= 0 && v <= 2 ? v : 1 } catch (e) { return 1 } }
+  function lvSet(id, v) { try { var o = JSON.parse(localStorage.getItem(LK) || '{}'); o[id] = v; localStorage.setItem(LK, JSON.stringify(o)) } catch (e) {} }
+  function run(host, api, name, make, N, lvDe) {
+    N = N || 10; var k = 0, score = 0, id = (window.TL && TL.id) || name, lv = lvGet(id);
+    host.innerHTML = '<div class="lf-lvs" role="group" aria-label="단계">' + LVN.map(function (n, i) { return '<button type="button" class="lf-lv" data-lv="' + i + '">' + n + '</button>' }).join('') + '<small class="lf-lvd"></small></div><div class="lf-head"><span class="lf-k"></span><span class="lf-s"></span></div><div class="lf-card"></div>';
     var card = host.querySelector('.lf-card');
+    function drawLv() { host.querySelectorAll('.lf-lv').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.lv === lv) }); host.querySelector('.lf-lvd').textContent = lvDe ? lvDe[lv] : '' }
+    host.querySelector('.lf-lvs').onclick = function (e) { var b = e.target.closest('.lf-lv'); if (!b || +b.dataset.lv === lv) return; lv = +b.dataset.lv; lvSet(id, lv); drawLv(); k = 0; score = 0; next() };
+    drawLv();
     function next() {
-      if (k >= N) { card.innerHTML = '<div class="lf-end"><p class="lf-title">' + (score >= N * .9 ? '🏆 생활 수학 달인!' : score >= N * .6 ? '👍 잘했어요!' : '🌱 다시 도전해요!') + '</p><p>' + N + '문제 중 <b>' + score + '</b>개 맞혔어요.</p><button type="button" class="tl-btn tl-go lf-again">다시 하기</button></div>'; card.querySelector('.lf-again').onclick = function () { k = 0; score = 0; next() }; api.bar(name + ' · 끝'); return }
-      var P = make(), tries = 0; host.querySelector('.lf-k').textContent = (k + 1) + ' / ' + N; host.querySelector('.lf-s').textContent = '맞힌 문제 ' + score; api.bar(name + ' · ' + (k + 1) + '번');
+      if (k >= N) { card.innerHTML = '<div class="lf-end"><p class="lf-title">' + (score >= N * .9 ? '🏆 생활 수학 달인!' : score >= N * .6 ? '👍 잘했어요!' : '🌱 다시 도전해요!') + '</p><p>' + N + '문제 중 <b>' + score + '</b>개 맞혔어요. <small>(' + LVN[lv] + ' 단계)</small></p><button type="button" class="tl-btn tl-go lf-again">다시 하기</button></div>'; card.querySelector('.lf-again').onclick = function () { k = 0; score = 0; next() }; api.bar(name + ' · ' + LVN[lv] + ' · 끝'); return }
+      var P = make(lv), tries = 0; host.querySelector('.lf-k').textContent = (k + 1) + ' / ' + N; host.querySelector('.lf-s').textContent = '맞힌 문제 ' + score; api.bar(name + ' · ' + LVN[lv] + ' · ' + (k + 1) + '번');
       card.innerHTML = P.html + (P.inputs ? '<div class="tl-row lf-ins">' + P.inputs.map(function (x, i) { return '<label>' + x.label + ' <input class="lf-in" data-i="' + i + '" inputmode="numeric" maxlength="7"> ' + (x.unit || '') + '</label>' }).join('') + '<button type="button" class="tl-btn tl-go lf-chk">확인</button></div>' : '') + '<p class="lf-msg" aria-live="polite"></p>';
       if (P.mount) P.mount(card, check);
       function check(vals) {
@@ -2130,13 +2143,20 @@ var LF = (function () {
 })();
 window.TOOL = function (host, api) {
   var R = [['🥞 핫케이크', [['밀가루', 200, 'g'], ['우유', 150, 'mL'], ['달걀', 2, '개'], ['설탕', 30, 'g']]], ['🍪 쿠키', [['버터', 100, 'g'], ['설탕', 80, 'g'], ['밀가루', 180, 'g'], ['초콜릿 칩', 60, 'g']]], ['🍋 레모네이드', [['레몬즙', 60, 'mL'], ['물', 600, 'mL'], ['꿀', 40, 'g']]], ['🥗 과일 샐러드', [['사과', 2, '개'], ['바나나', 2, '개'], ['요구르트', 200, 'mL']]]];
-  LF.run(host, api, '요리 비율', function () {
-    var r = LF.pick(R), base = LF.pick([2, 4]), to = LF.pick(base === 2 ? [4, 6, 8, 1] : [2, 6, 8, 12]), it = LF.pick(r[1]), ans = it[1] * to / base;
+  LF.run(host, api, '요리 비율', function (lv) {
+    var r, base, to, it, ans, tries = 0;
+    do {   // 쉬움: 2배·3배 / 보통: 몇 배·나누기 / 도전: 1.5배처럼 나누어떨어지지 않는 배수(답은 자연수)
+      r = LF.pick(R); it = LF.pick(r[1]);
+      if (lv === 0) { base = LF.pick([1, 2]); to = base * LF.pick([2, 3]) }
+      else if (lv === 1) { base = LF.pick([2, 4]); to = LF.pick(base === 2 ? [4, 6, 8, 1] : [2, 6, 8, 12]) }
+      else { base = LF.pick([4, 6, 8]); to = LF.pick([3, 5, 6, 9, 10, 12, 15].filter(function (x) { return x % base && base % x })) }
+      ans = it[1] * to / base;
+    } while (ans % 1 && ++tries < 50);
     if (ans % 1) { to = base * 2; ans = it[1] * 2 }
-    return { html: '<p class="lf-q">' + r[0] + ' <b>' + base + '인분</b> 재료예요. <b>' + to + '인분</b>을 만들려면 <b>' + it[0] + '</b>는 얼마나 필요할까요?</p><table class="lf-tbl"><tr><th>재료</th><th>' + base + '인분</th></tr>' + r[1].map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + ' ' + x[2] + '</td></tr>' }).join('') + '</table>',
+    return { html: '<p class="lf-q">' + r[0] + ' <b>' + base + '인분</b> 재료예요. <b>' + to + '인분</b>을 만들려면 <b>' + it[0] + '</b>' + ((it[0].charCodeAt(it[0].length - 1) - 0xAC00) % 28 ? '은' : '는') + ' 얼마나 필요할까요?</p><table class="lf-tbl"><tr><th>재료</th><th>' + base + '인분</th></tr>' + r[1].map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + ' ' + x[2] + '</td></tr>' }).join('') + '</table>',
       inputs: [{ label: it[0], unit: it[2] }],
-      ok: function (v) { return [v[0] === ans, base + '인분 → ' + to + '인분은 ' + (to > base ? to / base + '배' : '1/' + base / to) + '예요. ' + it[1] + ' ' + it[2] + (to > base ? ' × ' + to / base : ' ÷ ' + base / to) + ' = <b>' + ans + ' ' + it[2] + '</b> (비례식: ' + base + ' : ' + it[1] + ' = ' + to + ' : □)', '사람 수가 몇 배가 되었는지 먼저 구해요.'] } };
-  });
+      ok: function (v) { return [v[0] === ans, (to % base === 0 || base % to === 0 ? base + '인분 → ' + to + '인분은 ' + (to > base ? to / base + '배' : '1/' + base / to) + '예요. ' + it[1] + ' ' + it[2] + (to > base ? ' × ' + to / base : ' ÷ ' + base / to) : '1인분은 ' + it[1] + ' ÷ ' + base + ', ' + to + '인분은 그 ' + to + '배 → ' + it[1] + ' ÷ ' + base + ' × ' + to) + ' = <b>' + ans + ' ' + it[2] + '</b> (비례식: ' + base + ' : ' + it[1] + ' = ' + to + ' : □)', '사람 수가 몇 배가 되었는지 먼저 구해요.'] } };
+  }, 10, ['1·2인분을 2배·3배로', '2·4인분을 몇 배로 늘리거나 줄이기', '4·6·8인분을 3·5·9인분처럼 — 1인분을 먼저 구해요']);
 };
 
 /* 수학 교구실 공통: 크게 보기(전체 화면), 자료 목록 단추. 교구는 window.TOOL(host, api)를 만듦 */

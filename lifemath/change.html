@@ -69,6 +69,12 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
  .lp-ft{font-size:9pt;color:#555;text-align:right;margin-top:2mm}
 }
 
+/* 단계 쉬움·보통·도전(2026-11-26) */
+.lf-lvs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:100%;max-width:760px;margin:0 auto 6px}
+.lf-lv{flex:0 1 110px;border:2px solid var(--line);border-radius:999px;background:var(--paper);padding:6px 10px;font-family:var(--display);font-size:17px;color:var(--ink);cursor:pointer}
+.lf-lv[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lf-lvd{flex-basis:100%;text-align:center;color:var(--soft);font-size:14px}
+
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
  .tl-ico{width:44px;height:44px;border-radius:13px;font-size:24px}
@@ -2087,7 +2093,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><button type="button" class="tl-btn" id="tlFull">⛶ 크게 보기</button></div>
 <div class="tl-host" id="tlHost"></div>
 </section>
-<details class="tl-how" open><summary>쓰는 법</summary><ul><li>아래 돈을 눌러 쟁반에 거스름돈을 모으고 ‘건네주기’. 잘못 넣으면 ‘한 개 빼기’.</li><li>맞히면 가장 적은 개수로 주는 방법도 알려 줘요.</li><li>10문제, 처음에 맞히면 점수. 한 번 틀리면 실마리가 나오고, 두 번 틀리면 풀이를 보여 줘요. 문제는 할 때마다 새로 나와요.</li></ul></details>
+<details class="tl-how" open><summary>쓰는 법</summary><ul><li>위의 <b>쉬움 · 보통 · 도전</b> 단추로 단계를 골라요. 단계를 바꾸면 1번부터 다시 해요(고른 단계는 이 기기에 기억돼요).</li><li>아래 돈을 눌러 쟁반에 거스름돈을 모으고 ‘건네주기’. 잘못 넣으면 ‘한 개 빼기’.</li><li>맞히면 가장 적은 개수로 주는 방법도 알려 줘요.</li><li>10문제, 처음에 맞히면 점수. 한 번 틀리면 실마리가 나오고, 두 번 틀리면 풀이를 보여 줘요. 문제는 할 때마다 새로 나와요.</li></ul></details>
 <section class="tl-ideas"><h2>💡 수업에서 이렇게 써 보세요</h2><ul><li>짝과 가게 주인·손님 역할 놀이.</li></ul></section>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>생활 속에서 수학을 쓰는 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2099,14 +2105,21 @@ var LF = (function () {
   function pick(a) { return a[rnd(0, a.length - 1)] }
   function won(n) { return n.toLocaleString('ko-KR') + '원' }
   function money(v) { var coin = v < 1000; return '<span class="lf-m ' + (coin ? 'lf-coin lf-c' + v : 'lf-bill lf-b' + v) + '">' + (v >= 10000 ? '1만' : v >= 1000 ? v / 1000 + '천' : v) + '<small>원</small></span>' }
-  /* run(host, api, name, make): make()는 {html, ok(값들)→[맞음, 설명], inputs:[{label, unit}] } */
-  function run(host, api, name, make, N) {
-    N = N || 10; var k = 0, score = 0;
-    host.innerHTML = '<div class="lf-head"><span class="lf-k"></span><span class="lf-s"></span></div><div class="lf-card"></div>';
+  /* run(host, api, name, make, N, lvDe): make(단계 0·1·2)는 {html, ok(값들)→[맞음, 설명], inputs:[{label, unit}] }
+     단계 쉬움·보통·도전(2026-11-26): lvDe에 단계 설명 셋, 위 단추로 고르고 바꾸면 1번부터 다시. 고른 단계는 이 기기에 기억 */
+  var LVN = ['쉬움', '보통', '도전'], LK = 'hj-life-lv';
+  function lvGet(id) { try { var v = JSON.parse(localStorage.getItem(LK) || '{}')[id]; return v >= 0 && v <= 2 ? v : 1 } catch (e) { return 1 } }
+  function lvSet(id, v) { try { var o = JSON.parse(localStorage.getItem(LK) || '{}'); o[id] = v; localStorage.setItem(LK, JSON.stringify(o)) } catch (e) {} }
+  function run(host, api, name, make, N, lvDe) {
+    N = N || 10; var k = 0, score = 0, id = (window.TL && TL.id) || name, lv = lvGet(id);
+    host.innerHTML = '<div class="lf-lvs" role="group" aria-label="단계">' + LVN.map(function (n, i) { return '<button type="button" class="lf-lv" data-lv="' + i + '">' + n + '</button>' }).join('') + '<small class="lf-lvd"></small></div><div class="lf-head"><span class="lf-k"></span><span class="lf-s"></span></div><div class="lf-card"></div>';
     var card = host.querySelector('.lf-card');
+    function drawLv() { host.querySelectorAll('.lf-lv').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.lv === lv) }); host.querySelector('.lf-lvd').textContent = lvDe ? lvDe[lv] : '' }
+    host.querySelector('.lf-lvs').onclick = function (e) { var b = e.target.closest('.lf-lv'); if (!b || +b.dataset.lv === lv) return; lv = +b.dataset.lv; lvSet(id, lv); drawLv(); k = 0; score = 0; next() };
+    drawLv();
     function next() {
-      if (k >= N) { card.innerHTML = '<div class="lf-end"><p class="lf-title">' + (score >= N * .9 ? '🏆 생활 수학 달인!' : score >= N * .6 ? '👍 잘했어요!' : '🌱 다시 도전해요!') + '</p><p>' + N + '문제 중 <b>' + score + '</b>개 맞혔어요.</p><button type="button" class="tl-btn tl-go lf-again">다시 하기</button></div>'; card.querySelector('.lf-again').onclick = function () { k = 0; score = 0; next() }; api.bar(name + ' · 끝'); return }
-      var P = make(), tries = 0; host.querySelector('.lf-k').textContent = (k + 1) + ' / ' + N; host.querySelector('.lf-s').textContent = '맞힌 문제 ' + score; api.bar(name + ' · ' + (k + 1) + '번');
+      if (k >= N) { card.innerHTML = '<div class="lf-end"><p class="lf-title">' + (score >= N * .9 ? '🏆 생활 수학 달인!' : score >= N * .6 ? '👍 잘했어요!' : '🌱 다시 도전해요!') + '</p><p>' + N + '문제 중 <b>' + score + '</b>개 맞혔어요. <small>(' + LVN[lv] + ' 단계)</small></p><button type="button" class="tl-btn tl-go lf-again">다시 하기</button></div>'; card.querySelector('.lf-again').onclick = function () { k = 0; score = 0; next() }; api.bar(name + ' · ' + LVN[lv] + ' · 끝'); return }
+      var P = make(lv), tries = 0; host.querySelector('.lf-k').textContent = (k + 1) + ' / ' + N; host.querySelector('.lf-s').textContent = '맞힌 문제 ' + score; api.bar(name + ' · ' + LVN[lv] + ' · ' + (k + 1) + '번');
       card.innerHTML = P.html + (P.inputs ? '<div class="tl-row lf-ins">' + P.inputs.map(function (x, i) { return '<label>' + x.label + ' <input class="lf-in" data-i="' + i + '" inputmode="numeric" maxlength="7"> ' + (x.unit || '') + '</label>' }).join('') + '<button type="button" class="tl-btn tl-go lf-chk">확인</button></div>' : '') + '<p class="lf-msg" aria-live="polite"></p>';
       if (P.mount) P.mount(card, check);
       function check(vals) {
@@ -2130,9 +2143,9 @@ var LF = (function () {
 })();
 window.TOOL = function (host, api) {
   var UNITS = [10000, 5000, 1000, 500, 100, 50, 10];
-  LF.run(host, api, '거스름돈', function () {
-    var price = LF.rnd(3, 98) * 100 + LF.pick([0, 0, 50, 70, 30]), pay = [1000, 5000, 10000].filter(function (p) { return p > price })[0], chg = pay - price, given = [];
-    return { html: '<p class="lf-q">' + LF.won(price) + '짜리 물건을 사고 ' + LF.money(pay) + '을 냈어요. 아래 돈을 눌러 <b>거스름돈</b>을 만들어 주세요. <small>(되도록 적은 개수로!)</small></p><div class="lf-wallet">' + UNITS.filter(function (u) { return u < pay }).map(function (u) { return '<button type="button" class="lf-mb" data-u="' + u + '">' + LF.money(u) + '</button>' }).join('') + '</div><div class="lf-tray" aria-live="polite"></div><p class="tl-row"><b class="lf-sum">0원</b><button type="button" class="tl-btn lf-undo">한 개 빼기</button><button type="button" class="tl-btn tl-go lf-give">건네주기</button></p>',
+  LF.run(host, api, '거스름돈', function (lv) {
+    var price = lv === 0 ? LF.rnd(1, 9) * 100 : lv === 1 ? LF.rnd(3, 98) * 100 + LF.pick([0, 0, 50, 70, 30]) : LF.rnd(11, 98) * 100 + LF.rnd(1, 9) * 10, pay = [1000, 5000, 10000].filter(function (p) { return p > price })[0], chg = pay - price, given = [];
+    return { html: '<p class="lf-q">' + LF.won(price) + '짜리 물건을 사고 ' + LF.money(pay) + '을 냈어요. 아래 돈을 눌러 <b>거스름돈</b>을 만들어 주세요. <small>(' + (lv === 2 ? '<b>가장 적은 개수</b>로 주어야 맞아요!' : '되도록 적은 개수로!') + ')</small></p><div class="lf-wallet">' + UNITS.filter(function (u) { return u < pay }).map(function (u) { return '<button type="button" class="lf-mb" data-u="' + u + '">' + LF.money(u) + '</button>' }).join('') + '</div><div class="lf-tray" aria-live="polite"></div><p class="tl-row"><b class="lf-sum">0원</b><button type="button" class="tl-btn lf-undo">한 개 빼기</button><button type="button" class="tl-btn tl-go lf-give">건네주기</button></p>',
       mount: function (card, check) {
         function draw() { card.querySelector('.lf-tray').innerHTML = given.map(LF.money).join(''); card.querySelector('.lf-sum').textContent = LF.won(given.reduce(function (a, b) { return a + b }, 0)) }
         card.querySelector('.lf-wallet').onclick = function (e) { var b = e.target.closest('.lf-mb'); if (!b || b.disabled) return; given.push(+b.dataset.u); draw() };
@@ -2140,8 +2153,8 @@ window.TOOL = function (host, api) {
         card.querySelector('.lf-give').onclick = function () { check([given.reduce(function (a, b) { return a + b }, 0)]) };
       },
       lock: function (card) { card.querySelectorAll('.lf-mb,.lf-undo,.lf-give').forEach(function (x) { x.disabled = true }) },
-      ok: function (v) { var best = [], r = chg; UNITS.forEach(function (u) { while (r >= u) { best.push(u); r -= u } }); return [v[0] === chg, LF.won(pay) + ' − ' + LF.won(price) + ' = <b>' + LF.won(chg) + '</b>. 가장 적은 개수: ' + best.map(function (u) { return LF.won(u) }).join(' + ') + ' (' + best.length + '개)', v[0] > chg ? '너무 많이 줬어요.' : '조금 모자라요.'] } };
-  });
+      ok: function (v) { var best = [], r = chg; UNITS.forEach(function (u) { while (r >= u) { best.push(u); r -= u } }); return [v[0] === chg && (lv < 2 || given.length === best.length), LF.won(pay) + ' − ' + LF.won(price) + ' = <b>' + LF.won(chg) + '</b>. 가장 적은 개수: ' + best.map(function (u) { return LF.won(u) }).join(' + ') + ' (' + best.length + '개)', v[0] > chg ? '너무 많이 줬어요.' : v[0] < chg ? '조금 모자라요.' : '금액은 맞지만 더 적은 개수로 줄 수 있어요. 큰 돈부터 써 보세요.'] } };
+  }, 10, ['1,000원으로 몇백 원짜리 물건 사기', '몇천 원짜리 물건, 50원·10원 단위도', '10원 단위 값 · 가장 적은 개수로 주어야 정답']);
 };
 
 /* 수학 교구실 공통: 크게 보기(전체 화면), 자료 목록 단추. 교구는 window.TOOL(host, api)를 만듦 */
