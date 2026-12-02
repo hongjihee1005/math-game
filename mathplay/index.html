@@ -321,7 +321,7 @@ html .hj-gnav{margin-left:auto;display:flex;align-items:center;gap:2px}
 html .hj-gnav>a,html .hj-ddb{position:relative;display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 13px;border-radius:10px;font:inherit;
  font-size:16.5px;font-weight:600;line-height:1;color:var(--soft);text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 html .hj-gnav>a:hover,html .hj-ddb:hover,html .hj-ddb[aria-expanded="true"]{background:var(--bg2);color:var(--ink)}
-html .hj-gnav>a.is-on,html .hj-ddb.is-on{color:var(--ink);font-weight:750}
+html .hj-gnav>a.is-on,html .hj-ddb.is-on{color:var(--ink);font-weight:600}
 html .hj-gnav>a.is-on::after,html .hj-ddb.is-on::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2.5px;border-radius:2px;background:var(--ink)}
 html .hj-ddb svg{width:16px;height:16px;transition:transform .2s}
 html .hj-ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -382,6 +382,20 @@ html .hj-hero .ts-lab{color:color-mix(in srgb,var(--acc) 50%,#fff)}
 html .hj-hero .ts-go,html .hj-hero .ts-chip small{color:var(--on-navy2)}
 html .hj-hero .ts-chip>i{background:rgba(255,255,255,.1);color:color-mix(in srgb,var(--acc) 50%,#fff)}
 
+/* 휴대폰 '메뉴' 펼침을 모든 쪽에서 같게(2026-12-02 선생님: 폰 메뉴가 이상함) — 묶음마다 작은 이름표, 칸은 두 줄 같은 크기, 글자 잘림 없음.
+   우리 반 교실·업무 쪽도 build.py가 이 묶음을 가져가므로 이곳(묶음 제목 앞)에 둠 */
+@media (max-width:1000px){
+ html .hj-top.open .hj-gnav.hj-gnav{gap:0;padding:6px 16px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+ html .hj-top.open .hj-dd.hj-dd::before{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:10px 2px 8px;letter-spacing:-.01em}
+ html .hj-top.open .hj-dd.hj-dd:has(.hj-ddm-g)::before{content:"학년별 수업"}
+ html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"교실 도구"}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 0 12px!important;margin:0 0 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:none!important}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a{display:flex!important;align-items:center!important;justify-content:center!important;height:46px!important;min-height:0!important;padding:0 8px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font-size:15.5px!important;font-weight:650!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a[aria-current]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper,#fff)!important}
+ html .hj-top.open .hj-gnav.hj-gnav>a{height:50px!important;font-size:17px!important;font-weight:650!important;color:var(--ink)!important;border-bottom:1px solid var(--line);border-radius:0!important;padding:0 4px!important}
+ html .hj-top.open .hj-gnav.hj-gnav>a:last-child{border-bottom:0}
+ html .hj-top.open .hj-gnav.hj-gnav>a.is-on{color:var(--ink)!important}
+}
 /* 묶음 제목 */
 html main>h2:not(.u-toggle),html main>.sec-h{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.3vw,28px);font-weight:800;letter-spacing:-.025em;
  margin:clamp(38px,4.2vw,56px) 0 16px}
@@ -440,6 +454,26 @@ html main>.hjfoot a:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}
  html .hj-hero h1,html .hj-hero .sub,html .hj-hero .crumb .c-link{color:#000}html main>.hjfoot{background:none;color:#000;margin:24px 0 0;padding:12px 0}}
 @media (prefers-reduced-motion:reduce){html .card,html a.card:hover{transition:none;transform:none}html .hj-ddm{animation:none}}
 
+/* 교사 메뉴(2026-12-02 선생님 요청): 꼬리말 '선생님' 단추 + 비밀번호로 이 기기에서만 켬. hj-tm = 이 기능이 있는 쪽, hj-t = 켜진 기기.
+   교사용 링크(apply_theme.py의 TONLY)에는 hj-tonly가 붙고, 켜지지 않은 기기에서는 숨기고(theme.js가 지움). 숨기는 것이지 잠그는 것은 아님. */
+html.hj-tm:not(.hj-t) .hj-tonly{display:none!important}
+html .hj-fb:has(.hj-tbtn){flex-wrap:wrap}html .hj-fb .hj-tbr{flex:0 0 100%;height:0}
+html .hj-fb .hj-tbtn{display:block;margin:4px 0 0;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--on-navy2,#B9C3D6);background:transparent;
+ border:1px solid rgba(255,255,255,.22);border-radius:999px;cursor:pointer}
+html .hj-fb .hj-tbtn:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+html .hj-fb .hj-tbtn:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}
+html.hj-t .hj-fb .hj-tbtn{color:#fff;background:rgba(255,255,255,.1)}
+html .hj-tdlg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(10,18,33,.55);padding:16px}
+html .hj-tdlg form{width:min(380px,100%);background:#fff;color:#141A26;border-radius:16px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:16px}
+html .hj-tdlg h2{margin:0 0 6px;font-size:20px;font-weight:800}
+html .hj-tdlg p{margin:0 0 12px;color:#4B5465;font-size:14.5px;line-height:1.55}
+html .hj-tdlg input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid #C9C5BB;border-radius:10px}
+html .hj-tdlg input:focus{outline:3px solid #9DBBFF;border-color:#2B4A7C}
+html .hj-tdlg .hj-terr{color:#B23A30;font-weight:700;min-height:1.4em;margin:6px 0 0}
+html .hj-tdlg .hj-trow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+html .hj-tdlg button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid #C9C5BB;background:#fff;color:#141A26;cursor:pointer}
+html .hj-tdlg button.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
+@media print{html .hj-fb .hj-tbtn{display:none}}
 /* ───────── 판 안의 항목 (2026-10-27 선생님 피드백: '나열된 느낌·네모 상자'를 덜어 냄) ─────────
    묶음마다 넓은 판 하나, 그 안의 방은 테두리 없는 항목(둥근 아이콘 + 이름 + 한 줄 설명). 마우스를 올리면 옅은 바탕. */
 html main .grid:has(>.card,>.rw){background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:10px;gap:4px;
@@ -770,11 +804,12 @@ main .grid.hj-gold{display:none!important}
 
 /* ===== 첫 화면 아래 네 묶음: 한 판 네 칸(2026-10-27 재배치) — 묶음마다 흰 카드 하나, 제목 줄에 '전체 보기', 안은 아이콘 + 이름 줄 ===== */
 html main .hj-bento{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:clamp(40px,4.4vw,60px)}
-html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}
+html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}html main .hj-bento>.bn-e{order:5}
 html main .hj-bento>.bn-c{grid-column:auto}
 @media (min-width:861px){html main .hj-bento{grid-template-columns:repeat(12,minmax(0,1fr))}
  html main .hj-bento>.bn-a{grid-column:span 7}html main .hj-bento>.bn-b{grid-column:span 5}
- html main .hj-bento>.bn-c{grid-column:span 5}html main .hj-bento>.bn-d{grid-column:span 7}}
+ html main .hj-bento>.bn-c{grid-column:span 4}html main .hj-bento>.bn-d{grid-column:span 5}html main .hj-bento>.bn-e{grid-column:span 3}
+ html.hj-tm:not(.hj-t) main .hj-bento>.bn-c{grid-column:span 5}html.hj-tm:not(.hj-t) main .hj-bento>.bn-d{grid-column:span 7}}
 @media (max-width:860px){html main .hj-bento{grid-template-columns:1fr}}
 html main .hj-bento>.bn{display:flex;flex-direction:column;background:var(--paper,#fff);border:1px solid var(--line);border-radius:24px;padding:18px 18px 12px;
  box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -30px rgba(15,28,51,.35);min-width:0}
@@ -786,7 +821,7 @@ html main .hj-bento .bn-all::after{content:"→";font-weight:700}
 html main .hj-bento .bn-all:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
 html main .hj-bento .grid.grid.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 8px!important;padding:0!important;margin:0!important;
  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-html main .hj-bento .bn-b .grid.grid.grid,html main .hj-bento .bn-c .grid.grid.grid{grid-template-columns:1fr!important}
+html main .hj-bento .bn-b .grid.grid.grid,html main .hj-bento .bn-c .grid.grid.grid,html main .hj-bento .bn-e .grid.grid.grid{grid-template-columns:1fr!important}
 @media (min-width:861px){html main .hj-bento .bn-a .grid.grid.grid,html main .hj-bento .bn-d .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html main .hj-bento .bn-b .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 html main .hj-bento .grid>*{border:0!important}
@@ -797,7 +832,7 @@ html main .hj-bento .grid .room .ico.ico{width:40px!important;height:40px!import
 html main .hj-bento .grid .room .nm.nm{font-size:clamp(16px,1.35vw,18px)!important;font-weight:700!important;white-space:normal!important;letter-spacing:-.02em}
 html main .hj-bento .grid a.room::before,html main .hj-bento .grid a.room::after{display:none!important}
 html main .hj-ghub{margin-top:0}
-@media (min-width:1100px){html main .hj-bento .bn-a .grid.grid.grid,html main .hj-bento .bn-d .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1100px){html main .hj-bento .bn-a .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:560px){html main .hj-bento .grid.grid.grid{grid-template-columns:1fr!important}}
 /* 첫 화면 '기초 학습' 판: 성격별 줄(날마다·수학·국어·한자·그 밖에) — 2026-11-29 */
 html main .hj-bento .bn-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:0 8px;padding:4px 0}
@@ -813,6 +848,17 @@ html .card.room .hj-mt{font-size:14px;font-weight:600;color:var(--soft,#5B6474);
 /* 메뉴 제목 띠 소개 글: 마지막 줄이 짧지 않게(2026-10-29) */
 html .hj-hero .sub{text-wrap:pretty}
 html .hj-hero h1,html main h2{text-wrap:balance}
+
+/* ───────── 항목이 적은 묶음은 그 수만큼만 칸을 나눔(2026-12-02 선생님: '옆에 한참 비어 이상함 — 다 조절하기')
+   예전엔 4칸 판에 2개만 있으면 오른쪽이 비고 칸이 좁아 이름이 세 줄로 꺾였음(맞춤법 검사기). 첫 화면 아래 묶음·학년 길잡이는 따로 정함. */
+@media (min-width:861px){
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):has(>:nth-child(7)):not(:has(>:nth-child(8))){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.four):has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+}
 </style><!--/hj-theme--></head><body><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a></nav>
 <h1><span class="h-ico" aria-hidden="true">🎲</span>교실 수학 놀이</h1>
@@ -996,7 +1042,7 @@ m('teacher','🧑‍🏫 👩‍🏫 👨‍🏫');m('ferris','🎡');m('anchor'
 m('image','🖼');m('music','🎵 🎶 🎼');m('books','📚');m('chart','📊 📈');m('dice','🎲 🃏 🁫');m('house','🏠 🏡 🏘');m('bulb','💡');m('laptop','💻');m('monitor','🖥');m('video','🎬 📺');
 m('printer','🖨');m('file','📄 📃 📝');m('layers','📑');m('lock','🔒 🔐');m('check','✅ ☑ ✔');m('help','❓ ❔');m('timer','⏱ ⏲');m('hourglass','⏳ ⌛');m('msg','💬 🗨');
 m('search','🔎 🔍');m('pencil','✏ ✍ 🖊 🖍');m('mic','🎙 🎤');m('vol','🔈 🔉 🔊 📢');m('scale','⚖');m('ruler','📏 📐');m('puzzle','🧩 🧵');m('users','🤝 👥 🧑‍🤝‍🧑');
-m('phone','📱 📞');m('refresh','🔄 🔁 ↻');m('globe','🌏 🌍 🌎');m('clipboard','📋');m('news','📰');m('camera','📷 📸');m('landmark','🏛');m('box','📦');m('teddy','🧸');m('stamp','🔖');m('gamepad','🎮 🕹');m('brain','🧠');m('target','🎯');m('fire','🔥');m('pento','🟩 🟥');m('pin','📌 📍');m('basket','🛒');m('stones','⚫ ⚪');m('pawn','♟');m('knight','♞');m('bishop','♝');m('rook','♜');m('queen','♛');m('king','♚');m('boxes','⬜');m('four','🔴 🟡');m('jang','🐎');m('flip','🔘');m('coin','🪙');m('moneybag','💰');m('pan','🍳');m('palette','🎨');m('box','🗳');m('toolbox','🧰');m('diamond','🔷 🔶');m('hat','🎩');m('bolt','⚡');m('orb','🔮');m('sun','☀');m('circlepi','🔵');m('rabbit','🐰 🐇');m('turtle','🐢');m('bridge','🌉');m('mail','✉');m('car','🚕 🚗');m('ball','🎱');m('cubes','🧊');m('magicsq','✳');m('tangram','🔺');m('tower','🗼');m('pixel','🔳');m('dove','🕊');m('hand','🙌 ✋ 🙋');m('bag','🎒');m('brush','🖌');m('drum','🥁 🪘');m('piano','🎹');m('violin','🎻 🪕');m('origami','🦢');m('compass','🧭');m('info','ℹ');
+m('phone','📱 📞');m('refresh','🔄 🔁 ↻');m('globe','🌏 🌍 🌎');m('clipboard','📋');m('news','📰');m('camera','📷 📸');m('landmark','🏛');m('box','📦');m('teddy','🧸');m('stamp','🔖');m('gamepad','🎮 🕹');m('brain','🧠');m('target','🎯');m('fire','🔥');m('pento','🟩 🟥');m('pin','📌 📍');m('basket','🛒');m('stones','⚫ ⚪');m('pawn','♟');m('knight','♞');m('bishop','♝');m('rook','♜');m('queen','♛');m('king','♚');m('boxes','⬜');m('four','🔴 🟡');m('jang','🐎');m('flip','🔘');m('coin','🪙');m('moneybag','💰');m('pan','🍳');m('palette','🎨');m('box','🗳');m('toolbox','🧰');m('diamond','🔷 🔶');m('hat','🎩');m('bolt','⚡');m('orb','🔮');m('sun','☀');m('circlepi','🔵');m('rabbit','🐰 🐇');m('turtle','🐢');m('bridge','🌉');m('mail','✉');m('car','🚕 🚗');m('ball','🎱');m('cubes','🧊');m('magicsq','✳');m('tangram','🔺');m('tower','🗼');m('pixel','🔳');m('link','🔗');m('dove','🕊');m('hand','🙌 ✋ 🙋');m('bag','🎒');m('brush','🖌');m('drum','🥁 🪘');m('piano','🎹');m('violin','🎻 🪕');m('origami','🦢');m('compass','🧭');m('info','ℹ');
 var RX=/(?:\p{Extended_Pictographic}|[★➕➗✖ℹ↻])(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*️?/gu;
 function key(e){return e.replace(/[️\u{1F3FB}-\u{1F3FF}]/gu,'')}
 function svg(k,c){return '<svg class="'+(c||'hj-li')+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+P[k]+'</svg>'}
@@ -1076,6 +1122,27 @@ document.querySelectorAll('.ubtn').forEach(function(b){b.addEventListener('click
 a.forEach(function(n){var v=n.nodeValue;if(!/[·\-–\/()]/.test(v)||/^https?:|@/.test(v.trim()))return;var t=v.replace(/\S+/g,function(k){return k.length>7?k.replace(/(\S)([·‧])/g,'$1'+WJ+'$2'):k.replace(/(\S)([·‧–\/])(?=\S)/g,'$1'+WJ+'$2'+WJ)}).replace(/([가-힣A-Za-z0-9])-(?=[가-힣A-Za-z0-9])/g,'$1'+WJ+'-'+WJ).replace(/(\S)\((?=\S)/g,'$1'+WJ+'(').replace(/\)(?=[가-힣])/g,')'+WJ);if(t!==v)n.nodeValue=t})})();
 (function(){/* 위 머리 막대: 펼침 메뉴(학년별 수업·교실 도구) · 좁은 화면 메뉴 · 내리면 그림자 */
 var top=document.querySelector('.hj-top');if(!top)return;
+/* 교사 메뉴(2026-12-02): 켜지 않은 기기에서는 교사용 항목을 지움(칸 수 계산이 맞게), 꼬리말 '선생님' 단추로 비밀번호를 넣어 켬 */
+(function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',FIND='https://script.google.com/macros/s/AKfycbwbCR4HlnjGRCgiw-4QokCxKdwHycQK62KY-ElSnr3uksLg3pe4v4OwedJXejVUtGmG/exec'/* 비밀번호 찾기: 선생님 구글 Apps Script 웹 앱 주소(비면 단추 없음) */,isT=H.classList.contains('hj-t');
+ if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){e.parentNode&&e.parentNode.removeChild(e)});
+ var b=document.querySelector('.hj-tbtn');if(!b)return;b.textContent=isT?'교사 메뉴 끄기':'선생님';
+ b.setAttribute('aria-label',isT?'이 기기에서 교사 메뉴 끄기':'교사 메뉴 켜기');
+ function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('hj-teacher:'+t)).then(function(d){return [].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+ b.addEventListener('click',function(){
+  if(isT){if(confirm('이 기기에서 교사 메뉴를 끌까요?\n(다시 켜려면 비밀번호가 필요해요)')){try{localStorage.removeItem(TK)}catch(e){}location.reload()}return}
+  var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
+   '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 업무·우리 반 교실 같은 선생님용 메뉴가 보여요. 학생과 같이 쓰는 컴퓨터에서는 다 쓴 뒤 꺼 주세요.</p>'+
+   '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
+   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (메일로 받기)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
+  document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
+  function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
+  d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.hj-tx').onclick=close;
+  var fb=d.querySelector('.hj-tfind');if(fb)fb.onclick=function(){fb.disabled=true;er.textContent='보내는 중…';
+   fetch(FIND,{method:'GET',mode:'no-cors'}).then(function(){er.textContent='선생님 메일함으로 보냈어요. 메일이 안 오면 10분 뒤에 다시 눌러 주세요.'},function(){er.textContent='보내지 못했어요. 인터넷을 확인해 주세요.';fb.disabled=false})};
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}});inp.focus();
+  f.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;
+   if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
+   sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})})})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
 function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!o}
 function closeAll(ex){dds.forEach(function(b){if(b!==ex)setDD(b,false)})}
