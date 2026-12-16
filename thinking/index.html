@@ -808,8 +808,8 @@ html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}html main .h
 html main .hj-bento>.bn-c{grid-column:auto}
 @media (min-width:861px){html main .hj-bento{grid-template-columns:repeat(12,minmax(0,1fr))}
  html main .hj-bento>.bn-a{grid-column:span 7}html main .hj-bento>.bn-b{grid-column:span 5}
- html main .hj-bento>.bn-c{grid-column:span 4}html main .hj-bento>.bn-d{grid-column:span 5}html main .hj-bento>.bn-e{grid-column:span 3}
- html.hj-tm:not(.hj-t) main .hj-bento>.bn-c{grid-column:span 5}html.hj-tm:not(.hj-t) main .hj-bento>.bn-d{grid-column:span 7}}
+ html main .hj-bento>.bn-c{grid-column:span 6}html main .hj-bento>.bn-d{grid-column:span 3}html main .hj-bento>.bn-e{grid-column:span 3}
+ html.hj-tm:not(.hj-t) main .hj-bento>.bn-c{grid-column:span 6}html.hj-tm:not(.hj-t) main .hj-bento>.bn-d{grid-column:span 6}}
 @media (max-width:860px){html main .hj-bento{grid-template-columns:1fr}}
 html main .hj-bento>.bn{display:flex;flex-direction:column;background:var(--paper,#fff);border:1px solid var(--line);border-radius:24px;padding:18px 18px 12px;
  box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -30px rgba(15,28,51,.35);min-width:0}
@@ -1550,6 +1550,11 @@ html:not(#hjz):not(#hjy):not(#hjx) body main:has(>.hjfoot)>.hjfoot{margin-top:au
 html:not(#hjz) body main:has(>.hjfoot)::after{height:clamp(40px,4.5vw,64px)!important}
 /* 첫 화면 업무 판은 좁아 한 칸 목록(2026-12-12 선생님: '예산요구/서'처럼 낱말이 끊김) */
 html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-e .grid.grid{grid-template-columns:minmax(0,1fr)!important}
+/* 첫 화면 교실 도구 판 넓히기(2026-12-16 선생님: 교실 도구 항목이 많아 이름이 두 줄로 꺾임 → 교실 도구를 넓히고 쉬는 시간은 좁게, 이름은 한 줄로)
+   12칸 중 선생님 모드: 교실 도구 6칸(항목 두 칸씩) · 쉬는 시간 3칸(항목 한 칸씩 세로로) · 업무 3칸 / 학생 화면: 교실 도구 6칸 · 쉬는 시간 6칸 */
+@media (min-width:861px){
+ html.hj-t:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-d .grid.grid{grid-template-columns:minmax(0,1fr)!important}
+ html.hj-t:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-d .grid.grid>a.card.card:nth-child(n):nth-last-child(2){background-image:linear-gradient(var(--c-line2),var(--c-line2))!important}}
 /* 메뉴 항목 이름은 낱말 가운데서 끊지 않음 */
 html body main .grid .room .nm{overflow-wrap:normal!important;word-break:keep-all!important}
 
@@ -1612,6 +1617,49 @@ html body .hj-vft a{color:var(--soft)}
 html main .hj-bento .bn-all{white-space:nowrap}
 html main .hj-bento .bn-h>h2.sec-h{min-width:0}
 @media (min-width:861px) and (max-width:1599px){html main .hj-bento .bn-e .hj-vw{display:none}html main .hj-bento .bn-e .hj-vid{margin-left:8px}}
+
+/* 첫 화면 묶음 제목 줄: 영상 단추와 '전체 보기'가 겹치지 않게(2026-12-15 선생님: 화면 크기를 바꾸면 겹침) — 제목은 줄이지 않고, 자리가 모자라면 '전체 보기'가 아래 줄 오른쪽으로 */
+html body main .hj-bento .bn-h{flex-wrap:wrap;row-gap:4px}
+html body main .hj-bento .bn-h>h2.sec-h{min-width:max-content!important;display:flex;align-items:center;white-space:nowrap}
+html body main .hj-bento .bn-h>.bn-all{margin-left:auto;white-space:nowrap}
+
+/* 첫 화면 네 칸 묶음 제목의 사용법 영상: 아이콘 + 개수만(2026-12-15 선생님: '영상 2'와 '전체 보기'가 두 줄이 됨) */
+html body main .hj-bento .hj-vid .hj-vw,html body main .hj-bento .hj-vid .hj-vw2{display:none!important}
+html body main .hj-bento .bn-h{column-gap:8px!important}
+html body main .hj-bento .hj-vid{gap:4px;padding:4px 9px 4px 7px;margin-left:8px}
+/* 칸이 좁은 곳(업무 칸 861~1079px, 아주 좁은 휴대폰)은 '전체 보기'를 화살표만으로 — 글은 읽어 주기용으로 남김 */
+@media (min-width:861px) and (max-width:1079px){html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h>.bn-all{font-size:0!important;gap:0!important;padding:4px 8px!important}html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h>.bn-all::after{font-size:18px}html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h{padding-right:12px!important}}
+@media (max-width:359px){html:not(#hjz):not(#hjy) body main .hj-bento .bn-h>.bn-all{font-size:0!important;gap:0!important;padding:4px 8px!important}html:not(#hjz):not(#hjy) body main .hj-bento .bn-h>.bn-all::after{font-size:18px}}
+
+/* 첫 화면 '오늘의 업무'(2026-12-16) — theme.js 끝이 채움 */
+html body main .hj-twork{margin:30px 0 4px}
+html body main .hj-twork[hidden]{display:none!important}
+.hj-twork .tw-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px}
+.hj-twork .tw-ttl{margin:0!important;padding:0!important;border:0!important;font-size:var(--t2,22px);font-weight:800;display:flex;align-items:center;gap:10px}
+.hj-twork .tw-ttl::before{content:"";width:4px;height:20px;background:var(--navy,#0F1C33);border-radius:2px}
+.hj-twork .tw-d{font-size:15px;color:var(--soft,#4B5465)}
+.hj-twork .tw-st{font-size:13px;color:var(--soft,#4B5465)}
+.hj-twork .tw-all{margin-left:auto;font-size:15px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap}
+.hj-twork .tw-all:hover{text-decoration:underline}
+.hj-twork .tw-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hj-twork .tw-c{background:var(--paper,#fff);border:1px solid var(--line,#E3E0D8);border-radius:14px;padding:14px 18px;min-width:0}
+.hj-twork h3{margin:0 0 8px!important;padding:0!important;border:0!important;font-size:16px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+.hj-twork h3::before{display:none!important}
+.hj-twork h3 small{font-size:13px;font-weight:600;color:var(--soft,#6B7280)}
+.hj-twork ul{list-style:none;margin:0;padding:0}
+.hj-twork li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line,#F0EEE8);font-size:15.5px;line-height:1.45;min-width:0}
+.hj-twork li:first-child{border-top:0}
+.hj-twork .tw-t{flex:none;min-width:42px;font-size:13px;font-weight:700;color:#24609F}
+.hj-twork .tw-x{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.hj-twork .tw-k{flex:none;width:16px;height:16px;border:1.8px solid #9AA3B2;border-radius:4px;font-size:12px;line-height:13px;text-align:center;align-self:center;color:#1A6E52}
+.hj-twork .tw-ok .tw-x{text-decoration:line-through;color:var(--soft,#6B7280)}
+.hj-twork .tw-tg{flex:none;font-size:11.5px;font-weight:700;color:#4B5465;background:rgba(127,127,127,.12);border-radius:5px;padding:1px 6px}
+.hj-twork .tw-tg.cal{color:#1A6E52;background:#E6F4EE}.hj-twork .tw-tg.me{color:#9A520C;background:#FBEFE2}
+.hj-twork .tw-e{margin:4px 0;font-size:14.5px;color:var(--soft,#6B7280)}
+.hj-twork .tw-more{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:inherit}
+@media (max-width:900px){.hj-twork .tw-g{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hj-twork .tw-t{color:#8AB0FF}:root:not([data-theme="light"]) .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root:not([data-theme="light"]) .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root:not([data-theme="light"]) .hj-twork .tw-ttl::before{background:#8AB0FF}}
+:root[data-theme="dark"] .hj-twork .tw-t{color:#8AB0FF}:root[data-theme="dark"] .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root[data-theme="dark"] .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root[data-theme="dark"] .hj-twork .tw-ttl::before{background:#8AB0FF}
 </style><!--/hj-theme--></head><body><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a></nav>
 <h1><span class="h-ico" aria-hidden="true">💡</span>사고력 수학</h1>
@@ -2004,4 +2052,39 @@ bs.forEach(function(b){b.setAttribute('aria-expanded','false');b.addEventListene
  pop.addEventListener('click',function(ev){var t=ev.target.closest('button[data-i]');if(t)play(L[+t.dataset.i]);ev.stopPropagation()});
  var f=pop.querySelector('button');if(f&&e.detail===0)f.focus()})});
 document.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop){close();if(last)last.focus()}})})();
+
+/* 첫 화면 '오늘의 업무'(2026-12-16 선생님: 오늘의 교실 산책과 학년별 수업 사이에) — 우리 반 교실·업무 쪽이 이 기기에 남긴 기록(localStorage hj-class-v1)을 읽어 보여 줌.
+   시트·캘린더는 여기서 새로 받지 않음(업무 쪽·우리 반 교실을 열면 새로 읽음). 연결한 것도 적은 할 일도 없으면 보이지 않음. 선생님 모드에서만(hj-tonly). */
+(function(){var el=document.getElementById('hjTwork');if(!el)return;var D;try{D=JSON.parse(localStorage.getItem('hj-class-v1')||'null')}catch(e){}
+ var W=D&&D.work,WK='work/ind'+'ex.html';if(!W)return;
+ function E(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function P(n){return(n<10?'0':'')+n}function K(d){return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())}
+ var sh=(W.sheets||[]).slice();if(W.url&&W.cache)sh.unshift({url:W.url,on:true,cache:W.cache,name:'학교 일정'});
+ var many=sh.length>1,all=[],at=0;
+ sh.forEach(function(x){var c=x.cache;if(x.on===false||!c||c.src!==x.url||!c.items)return;at=Math.max(at,c.at||0);c.items.forEach(function(y){var o=Object.assign({},y);if(many)o.sn=x.name||'시트';all.push(o)})});
+ (W.pdf||[]).forEach(function(x){all.push(Object.assign({src:'pdf'},x))});
+ var C=W.cal,cal=C&&C.on&&C.cache&&C.cache.items;
+ if(cal){var nm={},pr={},hide=C.hide||{},ed=C.edit||{};(C.list||[]).forEach(function(x){if(x.on){nm[x.id]=x.primary?'내 캘린더':x.name}pr[x.id]=x.primary});at=Math.max(at,C.cache.at||0);
+  cal.forEach(function(x){var k=x.cid+'|'+(x.eid||x.d+'|'+x.t);if(!(x.cid in nm)||hide[k])return;var o=Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid]}),e=ed[k];
+   if(e){if(e.t)o.t=e.t;if(e.tm!==undefined)o.tm=e.tm}all.push(o)})}
+ var my=W.my||[],linked=sh.length||(W.pdf||[]).length||(C&&C.on);if(!linked&&!my.length)return;
+ var kw=String(W.kw||'').split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean);
+ function mine(x){if(x.src==='cal'&&x.pri)return true;return kw.length&&kw.some(function(k){return String(x.t||'').indexOf(k)>=0})}
+ function on(day){return all.filter(function(x){return x.d===day||(x.e&&x.d<=day&&day<=x.e)}).sort(function(a,b){var p=a.tm||'99',q=b.tm||'99';return p<q?-1:p>q?1:0})}
+ var now=new Date(),today=K(now),L=on(today),M=L.filter(mine),S=L.filter(function(x){return!mine(x)}),myT=my.filter(function(x){return x.d===today});
+ var DAYS='일월화수목금토';
+ function li(x){var tag=x.src==='cal'?'<span class="tw-tg cal">'+E(x.cn||'캘린더')+'</span>':x.sn?'<span class="tw-tg">'+E(x.sn)+'</span>':x.src==='pdf'?'<span class="tw-tg">PDF</span>':'';
+  var tm=x.tm?x.tm:x.e?'~'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8)):'';return '<li><span class="tw-t">'+E(tm)+'</span><span class="tw-x">'+E(x.t)+'</span>'+tag+'</li>'}
+ function ul(a,empty,n){n=n||4;if(!a.length)return '<p class="tw-e">'+empty+'</p>';return '<ul>'+a.slice(0,n).join('')+'</ul>'+(a.length>n?'<a class="tw-more" href="'+WK+'">'+(a.length-n)+'개 더 보기</a>':'')}
+ var mineL=myT.map(function(z){return '<li class="'+(z.ok?'tw-ok':'')+'"><span class="tw-k" aria-label="'+(z.ok?'한 일':'할 일')+'">'+(z.ok?'✓':'')+'</span><span class="tw-x">'+E(z.t)+'</span></li>'}).concat(M.map(li));
+ var up=[];for(var i=1;i<=7;i++){var y=new Date(now);y.setDate(y.getDate()+i);var k=K(y),md=(y.getMonth()+1)+'/'+y.getDate();
+  on(k).forEach(function(x){if(!x.e||x.d===k)up.push('<li><span class="tw-t">'+md+'</span><span class="tw-x">'+E(x.t)+'</span></li>')});
+  my.forEach(function(z){if(z.d===k&&!z.ok)up.push('<li><span class="tw-t">'+md+'</span><span class="tw-x">'+E(z.t)+'</span><span class="tw-tg me">할 일</span></li>')})}
+ var st='';if(linked&&at){var d=new Date(at),old=Date.now()-at>36e5*12;st=(d.toDateString()===now.toDateString()?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+d.getHours()+':'+P(d.getMinutes())+'에 불러온 일정'+(old?' · 업무 쪽을 열면 새로 불러와요':'')}
+ else if(linked)st='업무 쪽을 열면 일정을 불러와요';
+ el.innerHTML='<div class="tw-h"><h2 class="tw-ttl">오늘의 업무</h2><span class="tw-d">'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+DAYS[now.getDay()]+'요일</span>'+(st?'<span class="tw-st">'+E(st)+'</span>':'')+'<a class="tw-all" href="'+WK+'">업무 쪽 열기 ›</a></div>'
+  +'<div class="tw-g"><div class="tw-c"><h3>내 업무 <small>'+mineL.length+'</small></h3>'+ul(mineL,'오늘 적은 할 일이 없어요')+'</div>'
+  +'<div class="tw-c"><h3>학교 업무 <small>'+S.length+'</small></h3>'+ul(S.map(li),linked?'오늘은 학교 일정이 없어요':'시트·캘린더를 아직 연결하지 않았어요')+'</div>'
+  +'<div class="tw-c"><h3>다가오는 일 <small>7일</small></h3>'+ul(up,'7일 안에 적힌 일이 없어요')+'</div></div>';
+ el.hidden=false})();
 </script><!--/hj-theme-js--></body></html>
