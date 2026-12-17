@@ -96,7 +96,11 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .fr-bar{display:flex;height:clamp(40px,5vw,54px);border:2.5px solid var(--ink);border-radius:6px;overflow:hidden}
 .fr-cell{flex:1;min-width:0;border:0;border-left:2px solid var(--ink);background:var(--paper);padding:0;font-size:clamp(12px,1.4vw,17px);color:var(--soft);display:grid;place-items:center}
 .fr-cell:first-child{border-left:0}
-.fr-cell.fr-on{background:var(--c);color:#fff}
+.fr-cell.fr-on{background:linear-gradient(var(--c),var(--c)) left/100% 100% no-repeat,var(--paper);color:#fff}
+/* 색칠 움직임(2026-12-17): 누른 칸이 왼쪽부터 차오름 */
+.fr-cell.fr-new{animation:frfill .3s ease-out}
+@keyframes frfill{from{background-size:0 100%;color:var(--soft)}}
+@media (prefers-reduced-motion:reduce){.fr-cell.fr-new{animation:none}}
 .fr-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05}
 .fr-f i{font-style:normal}.fr-f i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
 .fr-val{font-family:var(--display);font-size:22px}
@@ -105,6 +109,13 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 @media (max-width:560px){.fr-row{grid-template-columns:1fr 84px 28px}.fr-cell .fr-f{font-size:10px}}
 .fr-add .fr-n{border:0;border-radius:0;height:auto;min-height:42px;padding:0 8px 0 12px}
 .fr-add .tl-btn{border-left:1.5px solid var(--line)}
+
+/* 설명 영상(영상 있는 교구 쪽에만 붙음: build.py, 2026-12-17) */
+.tl-vid{margin:16px 0 0;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 18px 12px}
+.tl-vid h2{margin:2px 0 10px;font-family:var(--display);font-weight:400;font-size:20px}
+.tl-vid video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;margin:0 auto;border-radius:12px;background:#FBF6EE}
+.tl-vidcap{margin:8px 0 0;text-align:center;color:var(--soft);font-size:15px}
+@media print{.tl-vid{display:none}}
 
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
@@ -1901,7 +1912,7 @@ html.hs-e:not(#hsz) .hs-ebar nav.hs-egnav a{flex:none!important;overflow:visible
 html.hj-basic body main{padding-top:20px!important}
 html.hj-basic body main>h1{display:flex;align-items:center;gap:10px;font-size:clamp(32px,3.9vw,42px)!important;line-height:1.25!important;margin:0 0 4px!important;letter-spacing:-.02em}
 html.hj-basic body main>h1 svg,html.hj-basic body main>h1 .hj-em{width:.95em!important;height:.95em!important;font-size:1em!important;flex:none}
-html.hj-basic body main>p.sub{font-size:clamp(14.5px,1.12vw,16px)!important;line-height:1.55!important;margin:0 0 14px!important;max-width:92ch;color:var(--soft)!important;word-break:keep-all}
+html.hj-basic body main>p.sub{font-size:clamp(14.5px,1.12vw,16px)!important;line-height:1.55!important;margin:0 0 14px!important;max-width:none;color:var(--soft)!important;word-break:keep-all;text-wrap:wrap}
 html.hj-basic body main>p.mu-area{margin:0 0 2px!important;font-size:14px!important}
 /* 쪽 안 탭: 한 줄 밑줄 탭으로 통일 */
 html.hj-basic .hz-tabs,html.hj-basic .dt-tabs,html.hj-basic .wd-tabs,html.hj-basic .ar-tabs{display:flex!important;flex-wrap:wrap;gap:2px!important;margin:6px 0 12px!important;border-bottom:2px solid var(--line)!important;background:none!important;padding:0!important}
@@ -2558,7 +2569,7 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAAB0AAAARVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICodchn8BNgIkAxILDAAEIAU4ByAXJBgMG9QFEB6prX4w+ZT/QZv2/rKx3YjZhKiQODH3Ci1nUHeuZo6cuJIELACI/4nL6Rf9GhR2YZs1+jVbwxbIGoJlEu5B0bSlFpikTrewSY+NUc3RlSrFQ8Tn9QsgABwc4QxKS88thT5YAJgDAAAsZ0srMKATprMRkfNcI9CgnTE3NNFhSEDMBBcCZIDqY2lGQUEGklyN5vR6tYbAAOk3BwigoNcb7AoDEAj6DGC5yRHMREfnKAEAA0HpYmgFYi4BIAveszyNlisGCSMAR7Hw3aYLFgTG1UhrMgdw/Ye/0a8gKNgQaBJ0NhEJBKFaEzcwoN925oKg6g8h5F0EmgOHSeoAghlkCVANQB+8UdQ2HgaRHMs6s469hpwhWwJcDGcOqEmiJkmiIXm5isRCJadLvuVHT3pCnOBkEPCK4wFdMnX5Y5UmR6kspwr00wBaZerQ8ivqirIdx+Or9qt4uUZYc/Wke4VKKSo9pmwXoHlM/rpNJNnMy62et2jBet21ETZYPlI2P81v8r6g7gWFS8WJreMmLwdl6eHT+FGHBcuaCmTwxsOMJkhtv54r27qzdkWv2QCqMm75rJPCh1dJcsLZ5tgjTlau5GRPQq22HIPLWfuPQ2m9QkOSbZwsj5VtN2JDvDXaFgwfmpmZmiYjNJMZJk1seorD0zRBdoBIouF5+U14ylXAwuv8nfZxzfKrJLnCyS7B5WhKSbAQB2eLF9csFZ+YlHZ+fH7fb/VLloAFa6LSyYCLLlqcHWwuzq/T+bwjpFK8qma5WNE5UnNLsVpTNDtLLLOmMNIlVtR/dlVFyMTn4ZtrGusppfB1y9et85HSVF9zVqT1EekmidJrRAkePbtFFhF/Z9nkIaUQvp4RMZZei9ySkiVuXjGWYkvbQlCKbV5WxN8eu0Vv1otWt4uquJXP/d5d/6Wl8e8mfJrpXe+Vq24Kc0o5k9+NLTV7HzwX+nsaNfBSYVAP92FytIftD/cskrcLVyQHKLzypVGWfWZiv5B0I177tM1tQ7SsIsgnOzHadUPbUy1nHJLuZya26ouS5nuvDkj2W7HdPPn8/7YeSdEf/iMPEhpKDRtC+CJDaUii1XVnsbWN34HgT52sA32KfIoCrQI+TbrgZ2Od7vRcJ7HTdnvLi++Nqr183zd1DRE6DNklnfP4wXaBsNrXt1pou+A9kzSHHeXCEFfT9329sk7YlUD354Yk7Nfl7iwtvFN4+5eiHUUZO/8sC7QidBop2gt3FMbi14iF9ps5K8ItxCTN1C2toTHN0/2ZO8WWlMSSRl339NrdTNNMJH86ve54sDk5HTcgXEMABPTGdcdN3Q0mot/1eX0AwPuqiA7ew9hrD+kb6z4CoA/mjvinopyvzwqLXvpQbqzgK3RCuAIGSRBcOmQJvg8B2xg4QwBiDcDAGDAFAgzlRxajDR0YQy+aMIwKtKELHejEKAQAALDvYTFUhky/D4lYYg08QeXE+TKVes86HwM=) format('woff2');unicode-range:U+1f4a1,U+1f4cb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkAA8AAAAABegAAAOKAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoUUhHsBNgIkAxALCgAEIAU4ByAXJBgKG8AEIC4GnDLFjlQ4YlzncdIMHWP5Roy71/npYwTRoc1eSsVgqYABqgU0ZDGJxqj+d3qR6j+/7jv3zXzQC7JBDAlu6gpt65ZgRbj+qX8HzrkK0PhPt9TGLIpITF2An7M0bfoguA8/zt7fdrCQoAZVOYJKTpcO/pf3o6AEIu66m9AEBkgb+M6fz3M5vdv/RmtTekeBZdgLbE9qWzgFxwLcguHYFgUUUOCa6twgkR4qacbcSHn8ggCU4eRGtjWuviDAA/wjIMvMSDrlgJyOaIcQn2cyZ8aSXqmhoxAqoRCVkCAXcXS283CArc32j8/EUnhA0ZBk0odA92yTgUCQmqB2to4VjCfmEoAEDjbMSCdp6UhFIFHRDxNrpAgmDnIDgrhrefAgMElVTAOyHL5R+yBQrEIeSGbKwg5C/tOoJNBvawoQq9I/g0TiXhFQAXxBBANIxuiuyMtTlG/IO5mVBetvMnk5e3pikRwvthNvZv6ie8y84baD6xwUl1rH23mn1Pv7nOT9grYErldvyvE2cePbeyxf11mEO5ncWYST6Vqj1/OdOXBq3CXnL1i+hM9QOnENveNHyUp1F7fsH898Jh1UVuGxV3SZfc8bjR7Q5MbMf94fH2P5WtSsUiX3V/XEMzv+ASe/C8RE9wOChh7B4x+1JFYK2lsbgur/N1PdsfXCh9MxkW17b5cRDdVsrtPl0g+ozof6DjrOAkytEXd5/yK5IG5ffluB5lDM/vn1+056YWzMjbw/21CVum628RLaOrYZImNuZtvCrSqYB6sHqWlRla4QX+v2+4oxWw/VBfaN9lkdH0pNVZZKZdms3Y6BTsPkUlXolZsYpmZhqeZoS5/2KjahoTbKWlnTykpTw25ppaGp8Hsx+viawNSXMPlt032NpA5bW1yS7kdA0Uf+byXbZeMxkl3irZS2pt3UtOTceIlG1uNV7tq97+rTGP4+rxUGIdeQEJl9JlGh3KzU6m/vsy8VaSERJ4s+B53M5ZpM7IQ2vEyOG6OLAb/av126d6gvKPhdhThHl8KkMGpGaz7T63fHw6wtbbVMgZ8EIEOazlt/sREcRYI0GAG8XfUS2h2y/7eQDsVnoAi2Mfwn5suKBYjZIimoylLfTQgXFkXChU+KJQFeS3DjQDQmMKiBsE2AKo42ySvqq0nriLFEGUMlPTA0V15bw5ngPK5/PKExyYK6g1mRdUiu7mIgAAAA) format('woff2');unicode-range:U+1f355}</style><!--/hj-emfont--></head><body>
+</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAAB0AAAARVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICodchn8BNgIkAxILDAAEIAU4ByAXJBgMG9QFEB6prX4w+ZT/QZv2/rKx3YjZhKiQODH3Ci1nUHeuZo6cuJIELACI/4nL6Rf9GhR2YZs1+jVbwxbIGoJlEu5B0bSlFpikTrewSY+NUc3RlSrFQ8Tn9QsgABwc4QxKS88thT5YAJgDAAAsZ0srMKATprMRkfNcI9CgnTE3NNFhSEDMBBcCZIDqY2lGQUEGklyN5vR6tYbAAOk3BwigoNcb7AoDEAj6DGC5yRHMREfnKAEAA0HpYmgFYi4BIAveszyNlisGCSMAR7Hw3aYLFgTG1UhrMgdw/Ye/0a8gKNgQaBJ0NhEJBKFaEzcwoN925oKg6g8h5F0EmgOHSeoAghlkCVANQB+8UdQ2HgaRHMs6s469hpwhWwJcDGcOqEmiJkmiIXm5isRCJadLvuVHT3pCnOBkEPCK4wFdMnX5Y5UmR6kspwr00wBaZerQ8ivqirIdx+Or9qt4uUZYc/Wke4VKKSo9pmwXoHlM/rpNJNnMy62et2jBet21ETZYPlI2P81v8r6g7gWFS8WJreMmLwdl6eHT+FGHBcuaCmTwxsOMJkhtv54r27qzdkWv2QCqMm75rJPCh1dJcsLZ5tgjTlau5GRPQq22HIPLWfuPQ2m9QkOSbZwsj5VtN2JDvDXaFgwfmpmZmiYjNJMZJk1seorD0zRBdoBIouF5+U14ylXAwuv8nfZxzfKrJLnCyS7B5WhKSbAQB2eLF9csFZ+YlHZ+fH7fb/VLloAFa6LSyYCLLlqcHWwuzq/T+bwjpFK8qma5WNE5UnNLsVpTNDtLLLOmMNIlVtR/dlVFyMTn4ZtrGusppfB1y9et85HSVF9zVqT1EekmidJrRAkePbtFFhF/Z9nkIaUQvp4RMZZei9ySkiVuXjGWYkvbQlCKbV5WxN8eu0Vv1otWt4uquJXP/d5d/6Wl8e8mfJrpXe+Vq24Kc0o5k9+NLTV7HzwX+nsaNfBSYVAP92FytIftD/cskrcLVyQHKLzypVGWfWZiv5B0I177tM1tQ7SsIsgnOzHadUPbUy1nHJLuZya26ouS5nuvDkj2W7HdPPn8/7YeSdEf/iMPEhpKDRtC+CJDaUii1XVnsbWN34HgT52sA32KfIoCrQI+TbrgZ2Od7vRcJ7HTdnvLi++Nqr183zd1DRE6DNklnfP4wXaBsNrXt1pou+A9kzSHHeXCEFfT9329sk7YlUD354Yk7Nfl7iwtvFN4+5eiHUUZO/8sC7QidBop2gt3FMbi14iF9ps5K8ItxCTN1C2toTHN0/2ZO8WWlMSSRl339NrdTNNMJH86ve54sDk5HTcgXEMABPTGdcdN3Q0mot/1eX0AwPuqiA7ew9hrD+kb6z4CoA/mjvinopyvzwqLXvpQbqzgK3RCuAIGSRBcOmQJvg8B2xg4QwBiDcDAGDAFAgzlRxajDR0YQy+aMIwKtKELHejEKAQAALDvYTFUhky/D4lYYg08QeXE+TKVes86HwM=) format('woff2');unicode-range:U+1f4a1,U+1f4cb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAJ0AA8AAAAABGQAAAIcAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKgjCCHgE2AiQDDAsIAAQgBTgHIBckGAgbSQMIPg43rrz6gSMjkElbripXz8DiPGiVNRfxoDlsfDT95YuHf8d+9237phBNO6G6dajaKJmWoVTRkjhU8D/G1ftLdqhxOnQk0ra9CDgzRIYCJRLhZDfMptSiZL3xpMevCTp4zfU/APPCZsOrltcgUFdvsgbqDDbgaJVptOFuAAMEVg0QEMK5ARgeNkze8tFuPLGxDfjpe70Lhz30iaT0vRxQZAmGgVi6TebVEVKMpTs9u0GgacyEWAmJSgJPgX+A0mRRQFNZrgwTE9mTX5UkRVvKZhCTGPlTQEIdsL4fGwr3Xwz/pnZFrxBA7QowpSGEusCowJh0X1rWRECSkaQIkJ5AQcYcClYwBeZkTaxgmUJRBDMY7Y4J0AZLgGSxTQjx80eQhPhnQQZVjGAHPAAKgJFavcWd/I52ppBRQp3oaKUKFOiIzwuSyrWVwrKtk9mRXmtVSiuo6nWdGW3JKZ3JZVqrRmIxse4QG/dWfV4t7SqmuBF32XDW9CdOukebR+E31YaD04EVJKpn+OMjrVB9Es3sJyM3ZsNJFDcbB3eP3PsOu9vednzPdWyb1v1zDwl5LKaJ90/ZM9wsUfN1gEAO/0VW8E6u1P7beIDvzCfJ9Hd7UJdA8B1uc8mCYWqqI5/znTIwnxHIdihBwFgyIYvCR9JFvStBW9eRYqWaVcnXIFWxcqXKNGEC5csgRNE3l45FLL5BqGGkUhr3KAAAAA==) format('woff2');unicode-range:U+1f3ac}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkAA8AAAAABegAAAOKAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoUUhHsBNgIkAxALCgAEIAU4ByAXJBgKG8AEIC4GnDLFjlQ4YlzncdIMHWP5Roy71/npYwTRoc1eSsVgqYABqgU0ZDGJxqj+d3qR6j+/7jv3zXzQC7JBDAlu6gpt65ZgRbj+qX8HzrkK0PhPt9TGLIpITF2An7M0bfoguA8/zt7fdrCQoAZVOYJKTpcO/pf3o6AEIu66m9AEBkgb+M6fz3M5vdv/RmtTekeBZdgLbE9qWzgFxwLcguHYFgUUUOCa6twgkR4qacbcSHn8ggCU4eRGtjWuviDAA/wjIMvMSDrlgJyOaIcQn2cyZ8aSXqmhoxAqoRCVkCAXcXS283CArc32j8/EUnhA0ZBk0odA92yTgUCQmqB2to4VjCfmEoAEDjbMSCdp6UhFIFHRDxNrpAgmDnIDgrhrefAgMElVTAOyHL5R+yBQrEIeSGbKwg5C/tOoJNBvawoQq9I/g0TiXhFQAXxBBANIxuiuyMtTlG/IO5mVBetvMnk5e3pikRwvthNvZv6ie8y84baD6xwUl1rH23mn1Pv7nOT9grYErldvyvE2cePbeyxf11mEO5ncWYST6Vqj1/OdOXBq3CXnL1i+hM9QOnENveNHyUp1F7fsH898Jh1UVuGxV3SZfc8bjR7Q5MbMf94fH2P5WtSsUiX3V/XEMzv+ASe/C8RE9wOChh7B4x+1JFYK2lsbgur/N1PdsfXCh9MxkW17b5cRDdVsrtPl0g+ozof6DjrOAkytEXd5/yK5IG5ffluB5lDM/vn1+056YWzMjbw/21CVum628RLaOrYZImNuZtvCrSqYB6sHqWlRla4QX+v2+4oxWw/VBfaN9lkdH0pNVZZKZdms3Y6BTsPkUlXolZsYpmZhqeZoS5/2KjahoTbKWlnTykpTw25ppaGp8Hsx+viawNSXMPlt032NpA5bW1yS7kdA0Uf+byXbZeMxkl3irZS2pt3UtOTceIlG1uNV7tq97+rTGP4+rxUGIdeQEJl9JlGh3KzU6m/vsy8VaSERJ4s+B53M5ZpM7IQ2vEyOG6OLAb/av126d6gvKPhdhThHl8KkMGpGaz7T63fHw6wtbbVMgZ8EIEOazlt/sREcRYI0GAG8XfUS2h2y/7eQDsVnoAi2Mfwn5suKBYjZIimoylLfTQgXFkXChU+KJQFeS3DjQDQmMKiBsE2AKo42ySvqq0nriLFEGUMlPTA0V15bw5ngPK5/PKExyYK6g1mRdUiu7mIgAAAA) format('woff2');unicode-range:U+1f355}</style><!--/hj-emfont--></head><body>
 <main>
 <header class="tl-head"><span class="tl-ico" aria-hidden="true">🍕</span><div><h1>분수 막대</h1><p class="tl-desc">같은 길이의 막대를 여러 칸으로 나누고 색칠해 분수의 크기를 견줘요.</p><p class="tl-rec">어울리는 때: 3~6학년 · 수와 연산(분수, 크기가 같은 분수, 분수의 덧셈·뺄셈)</p></div><details class="tl-pick"><summary>다른 교구</summary><nav class="tl-pickp" aria-label="다른 교구"><div class="tl-pickg"><b>수와 연산</b><a href="base10.html">수 모형</a><a href="fracbar.html" aria-current="page">분수 막대</a><a href="numline.html">수직선</a></div><div class="tl-pickg"><b>도형과 측정</b><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a></div><div class="tl-pickg"><b>자료와 가능성</b><a href="dice.html">주사위·동전</a></div><a class="tl-pickall" href="index.html">교구 메뉴 모두 보기</a></nav></details><script>(function(d){document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})(document.currentScript.previousElementSibling)</script></header>
 <section class="tl-stage" id="tlStage" aria-label="분수 막대 교구">
@@ -2566,6 +2577,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="tl-host" id="tlHost"></div>
 </section>
 <details class="tl-how" open><summary>쓰는 법</summary><ul><li>막대의 칸을 누르면 색칠돼요. 오른쪽에 색칠한 만큼의 분수(기약분수도 함께)가 나와요.</li><li>‘막대 더하기’로 원하는 칸 수(1~12)의 막대를 더하고, ✕로 막대를 빼요.</li><li>‘분수 글자 보이기’를 끄면 칸 안의 단위분수 글자가 사라져요.</li></ul></details>
+<section class="tl-vid"><h2>🎬 영상으로 보기: 2분의 1 = 4분의 2 = 8분의 4</h2><video controls preload="none" playsinline width="1280" height="720" poster="media/fracbar_half_equal.jpg"><source src="media/fracbar_half_equal.mp4" type="video/mp4"><source src="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/fracbar_half_equal.mp4" type="video/mp4"></video><script>(function(v){var i=new Image();i.onerror=function(){v.poster="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/fracbar_half_equal.jpg"};i.src=v.getAttribute("poster")})(document.currentScript.previousElementSibling)</script><p class="tl-vidcap">2칸·4칸·8칸 막대를 차례로 색칠해, 칸을 2배로 나누면 색칠한 칸도 2배가 되어 크기가 같음을 보여 줘요. (12초, 실로폰·피아노 효과음)</p></section>
 <section class="tl-ideas"><h2>💡 수업에서 이렇게 써 보세요</h2><ul><li>1/2과 크기가 같은 분수 찾기: 2칸·4칸·6칸·8칸·12칸 막대를 색칠해 견주기.</li><li>1/3과 1/4 중 어느 것이 더 클까? — 단위분수는 분모가 클수록 작다는 것 보이기.</li><li>2/3 + 1/6: 6칸 막대로 바꿔 더하기(통분).</li></ul></section>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>화면에서 직접 만지며 배우는 수학 교구 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2573,21 +2585,21 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 /* 분수 막대: 같은 길이의 막대를 n칸으로 나누고 칸을 눌러 색칠 — 크기가 같은 분수 비교 */
 window.TOOL = function (host, api) {
   var COL = ['#E5534B', '#E0861A', '#D9B21A', '#3E9A3E', '#2B8C9E', '#3B6FD6', '#7B4FB0', '#C2479A'];
-  var rows = [1, 2, 3, 4, 6, 8, 12].map(function (n) { return { n: n, on: {} } }), lab = true;
+  var rows = [1, 2, 3, 4, 6, 8, 12].map(function (n) { return { n: n, on: {} } }), lab = true, nw = '';
   host.innerHTML = '<div class="fr-rows"></div><div class="tl-row tl-ctl"><span class="tl-g"><label class="tl-lab" for="frN">새 막대</label><span class="tl-grp fr-add"><select class="fr-n" id="frN" aria-label="새 막대 칸 수">' + Array.from({ length: 12 }, function (_, i) { return '<option' + (i === 4 ? ' selected' : '') + '>' + (i + 1) + '</option>' }).join('') + '</select><button type="button" class="tl-btn" data-a="add">막대 더하기</button></span></span><button type="button" class="tl-btn" data-a="lab" aria-pressed="true">분수 글자 보이기</button><button type="button" class="tl-btn" data-a="clr">색칠 지우기</button><button type="button" class="tl-btn" data-a="reset">처음 막대로</button></div><p class="tl-msg">칸을 누르면 색칠돼요. 막대마다 오른쪽에 색칠한 만큼의 분수가 나와요. 크기가 같은 분수를 찾아보세요!</p>';
   function gcd(a, b) { return b ? gcd(b, a % b) : a }
   function draw() {
     host.querySelector('.fr-rows').innerHTML = rows.map(function (r, i) {
       var k = Object.keys(r.on).length, c = COL[i % COL.length], h = '';
-      for (var j = 0; j < r.n; j++) h += '<button type="button" class="fr-cell' + (r.on[j] ? ' fr-on' : '') + '" data-r="' + i + '" data-j="' + j + '" style="--c:' + c + '" aria-label="' + r.n + '칸 중 ' + (j + 1) + '번째">' + (lab ? (r.n === 1 ? '1' : '<span class="fr-f"><i>1</i><i>' + r.n + '</i></span>') : '') + '</button>';
+      for (var j = 0; j < r.n; j++) h += '<button type="button" class="fr-cell' + (r.on[j] ? ' fr-on' : '') + (nw === i + ',' + j ? ' fr-new' : '') + '" data-r="' + i + '" data-j="' + j + '" style="--c:' + c + '" aria-label="' + r.n + '칸 중 ' + (j + 1) + '번째">' + (lab ? (r.n === 1 ? '1' : '<span class="fr-f"><i>1</i><i>' + r.n + '</i></span>') : '') + '</button>';
       var g = k ? gcd(k, r.n) : 1, val = k === 0 ? '0' : k === r.n ? '1' : '<span class="fr-f"><i>' + k + '</i><i>' + r.n + '</i></span>' + (g > 1 ? ' = <span class="fr-f"><i>' + k / g + '</i><i>' + r.n / g + '</i></span>' : '');
       return '<div class="fr-row"><div class="fr-bar">' + h + '</div><div class="fr-val">' + val + '</div><button type="button" class="fr-x" data-del="' + i + '" aria-label="이 막대 빼기">✕</button></div>';
     }).join('');
-    api.bar('분수 막대');
+    api.bar('분수 막대'); nw = '';
   }
   host.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.j != null) { var r = rows[+b.dataset.r], j = +b.dataset.j; if (r.on[j]) delete r.on[j]; else r.on[j] = 1 }
+    if (b.dataset.j != null) { var r = rows[+b.dataset.r], j = +b.dataset.j; if (r.on[j]) delete r.on[j]; else { r.on[j] = 1; nw = b.dataset.r + ',' + j } }
     else if (b.dataset.del != null) rows.splice(+b.dataset.del, 1);
     else if (b.dataset.a === 'add') { if (rows.length < 12) rows.push({ n: +host.querySelector('.fr-n').value, on: {} }) }
     else if (b.dataset.a === 'lab') { lab = !lab; b.setAttribute('aria-pressed', lab ? 'true' : 'false') }
@@ -3287,6 +3299,49 @@ var tm=0;function later(ms){clearTimeout(tm);tm=setTimeout(run,ms||250)}
 function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){later(60)});
  addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
  try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* hj-watch · 교실 화면 모니터 연결(2026-12-17 선생님 요청). 주소에 ?room=이 있거나 이 기기에서 수업에 참여한 적이 있을 때만 작은 연결 단추가 보임.
+   선생님 모드(localStorage hj-teacher)인 기기에는 왼쪽 아래 '이 페이지로 학생 부르기' 단추: 지금 페이지 주소에 ?room=방코드를 붙인 학생용 주소·QR·교사 화면 */
+(function(){if(window.__hjWatch)return;window.__hjWatch=1;
+var MON='https://class-screen-monitor.onrender.com';
+var s=document.createElement('script');s.src=MON+'/watch.js';s.async=true;(document.body||document.documentElement).appendChild(s);
+var tm=false;try{tm=localStorage.getItem('hj-teacher')==='1'}catch(e){}
+if(!tm||window.top!==window.self)return;
+function go(){if(document.getElementById('hj-call'))return;
+ var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483646';
+ var R=host.attachShadow({mode:'open'});
+ R.innerHTML='<style>*{box-sizing:border-box;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}'+
+ '.b{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:0;border-radius:10px;background:#0F1C33;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(15,28,51,.28);opacity:.88}'+
+ '.b:hover{opacity:1}.b svg{width:18px;height:18px}'+
+ '.p{position:absolute;left:0;bottom:50px;width:340px;max-width:calc(100vw - 24px);background:#fff;color:#141A26;border:1px solid #E3E0D8;border-radius:12px;padding:14px;box-shadow:0 12px 32px rgba(15,28,51,.22);display:none;font-size:14px;line-height:1.5}'+
+ '.p.on{display:block}.h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:8px}'+
+ '.x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#4B5465;padding:2px 6px}'+
+ 'label{display:block;font-size:13px;color:#4B5465;margin:8px 0 4px}'+
+ 'input{width:100%;height:38px;border:1px solid #D5D1C7;border-radius:8px;padding:0 10px;font-size:14px;color:#141A26;background:#fff}'+
+ '.r{display:flex;gap:6px}.r input{flex:1;min-width:0}'+
+ '.c{height:38px;padding:0 12px;border:0;border-radius:8px;background:#0F1C33;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}'+
+ '.l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.l a{color:#24609F;font-weight:700;text-decoration:none}.l a:hover{text-decoration:underline}'+
+ '.n{font-size:12.5px;color:#4B5465;margin-top:8px}@media print{:host{display:none}}</style>'+
+ '<div class="p" role="dialog" aria-label="이 페이지로 학생 부르기"><div class="h">이 페이지로 학생 부르기<button class="x" aria-label="닫기">×</button></div>'+
+ '<label for="rc">방 코드 (교사 화면에서 연 방)</label><input id="rc" autocomplete="off" placeholder="예: hong32">'+
+ '<label for="lk">학생용 주소</label><div class="r"><input id="lk" readonly><button class="c" id="cp">복사</button></div>'+
+ '<div class="l"><a id="qr" target="_blank" rel="noopener">QR 크게 보기</a><a id="tc" href="'+MON+'/teacher" target="_blank" rel="noopener">교사 화면 열기</a></div>'+
+ '<p class="n">이 단추는 선생님 모드인 기기에서만 보여요. 학생은 이 주소로 들어오면 메인 화면을 거치지 않고 이 페이지에서 바로 참여해요.</p></div>'+
+ '<button class="b" title="이 페이지로 학생 부르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>학생 부르기</button>';
+ var P=R.querySelector('.p'),rc=R.getElementById('rc'),lk=R.getElementById('lk'),qr=R.getElementById('qr');
+ var i=location.pathname.indexOf('/hong_teacher/'),root=location.origin+(i>=0?location.pathname.slice(0,i+13):'')+'/';
+ try{rc.value=localStorage.getItem('hj-watch-room')||''}catch(e){}
+ function upd(){var c=rc.value.trim();try{localStorage.setItem('hj-watch-room',c)}catch(e){}
+  if(!c){lk.value='방 코드를 먼저 적어 주세요';qr.removeAttribute('href');return}
+  var u=new URL(location.href);u.searchParams.set('room',c);lk.value=u.toString();qr.href=root+'qr/index.html?u='+encodeURIComponent(u.toString())}
+ rc.addEventListener('input',upd);upd();
+ R.querySelector('.b').onclick=function(){P.classList.toggle('on');if(P.classList.contains('on')){upd();(rc.value?lk:rc).focus()}};
+ R.querySelector('.x').onclick=function(){P.classList.remove('on')};
+ R.getElementById('cp').onclick=function(){if(!rc.value.trim())return rc.focus();var b=this;function ok(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)}
+  if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
+ document.body.appendChild(host)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27) — 짜임은 shell.css 맨 위 설명 =====
