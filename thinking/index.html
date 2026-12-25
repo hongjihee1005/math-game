@@ -1791,6 +1791,10 @@ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem+.hd-sem::befo
 html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sems{gap:6px!important}
 html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem{padding:4px 8px!important}
 html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd2-c .hd-sem:first-child{padding-left:8px!important;margin-left:-8px}
+/* '곧 열려요' 한 장(sem1.html 등)을 다른 메뉴처럼 작은 흰 판으로(2026-12-25 선생님: '하위 페이지까지 디자인 통일') — 큰 모래시계 그림이 화면을 덮던 것 */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty{display:flex!important;align-items:center;gap:14px;max-width:none;margin:8px 0 0!important;padding:22px 24px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:14px!important;font-size:var(--t-body,17px)!important;color:var(--soft)!important;text-align:left!important;min-height:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty .ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px!important;height:40px!important;border-radius:10px;background:color-mix(in srgb,var(--acc,#0F1C33) 10%,var(--paper));color:var(--acc,#0F1C33);font-size:20px!important;margin:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty .ico svg{width:22px!important;height:22px!important}
 </style><!--/hj-theme--></head><body><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a></nav>
 <h1><span class="h-ico" aria-hidden="true">💡</span>사고력 수학</h1>
@@ -2326,9 +2330,9 @@ function go(){if(document.getElementById('hj-call'))return;
  function lift(){lift.q=0;var h=innerHeight,y=12;
   document.querySelectorAll('footer.hjfoot,.hjfoot').forEach(function(f){var r=f.getBoundingClientRect();if(r.height&&r.top<h&&r.bottom>0)y=Math.max(y,h-r.top+12)});
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  host.style.bottom=Math.round(y)+'px'}
+  y=Math.min(y,h-120);host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
- addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);lift()}
+ addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);setInterval(q,1000);lift()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 /* 학년 쪽 '이 학년 자료 찾기'(2026-12-24 선생님 요청) — 목록은 apply_theme.py gfind()가 .hj-gidx에 넣음 */
 (function(){function go(){var w=document.querySelector('.hj-gfind');if(!w)return;var d;try{d=JSON.parse(w.querySelector('.hj-gidx').textContent)}catch(e){return}
